@@ -1,0 +1,57 @@
+{
+ "fighters": [
+  {
+   "id": "f1a2ac0b362f",
+   "name": "シデン",
+   "en": "SHIDEN",
+   "title": "紫電の重機兵",
+   "intro": "重い装甲で受け止め、雷で押し切る。",
+   "line": "出力、全開！",
+   "type": "power",
+   "el": "volt",
+   "color": "#a98bff",
+   "weapon": null,
+   "voiceKind": "robot",
+   "voice": "f1a2ac0b362f"
+  }
+ ],
+ "weapons": [
+  {
+   "id": "w1a2ac0b25dd",
+   "name": "雷切",
+   "kind": "katana",
+   "length": 1.15,
+   "color": "#2b2f45",
+   "glow": "#b9ff2e",
+   "shine": true,
+   "tip": 1.011
+  },
+  {
+   "id": "w1a2ac0b3014",
+   "name": "冥爪の大剣",
+   "kind": "greatsword",
+   "length": 1.55,
+   "color": "#4a2f7a",
+   "glow": "#a67bff",
+   "shine": true,
+   "tip": 1.353
+  },
+  {
+   "id": "w1a2ac2b3715",
+   "name": "ギガンテスのハンマー",
+   "kind": "hammer",
+   "length": 1.75,
+   "color": "#792f3a",
+   "glow": "#f5ff66",
+   "shine": true,
+   "tip": 1.129
+  }
+ ],
+ "equip": {
+  "bozu": "w1a2ac2b3715",
+  "yama": "w1a2ac0b3014",
+  "yoshi": "w1a2ac0b25dd",
+  "xenos": "w1a2ac0b3014",
+  "ai": "w1a2ac0b25dd"
+ }
+}
