@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>NOVA CLASH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05070d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css?v=4fe13ed"></head><body>
+<canvas id="c"></canvas><div id="touch"></div>
+<div id="hud">
+  <div id="p0" class="pl"><div class="por"></div><div class="bars"><div class="top"><span class="nm"></span><span class="pip"></span></div><div class="hp"><s></s><u></u></div><div class="gd"><u></u></div><div class="mt"><div class="sp"><u></u><em>奥義</em></div><div class="ov"><u></u><em>覚醒</em></div></div><div class="buf"></div></div></div>
+  <div id="time">60</div>
+  <div id="p1" class="pl r"><div class="por"></div><div class="bars"><div class="top"><span class="nm"></span><span class="pip"></span></div><div class="hp"><s></s><u></u></div><div class="gd"><u></u></div><div class="mt"><div class="sp"><u></u><em>奥義</em></div><div class="ov"><u></u><em>覚醒</em></div></div><div class="buf"></div></div></div>
+  <button id="bPause" aria-label="一時停止"><i></i><i></i></button>
+  <div id="call0" class="call"></div><div id="call1" class="call r"></div><div id="combo"></div><div id="combo2"></div><div id="rank"></div><div id="nums"></div><div id="cue"><i></i></div><div id="moves"></div>
+  <div id="mash"><p>押し合い！ ボタンを連打</p><div><u></u></div></div><div id="freeze"></div>
+  <div id="stick"><i></i></div><div id="stickhint"><i></i></div>
+  <div id="btns"><div data-b="L"><b>弱</b><kbd>J</kbd></div><div data-b="H"><b>強</b><kbd>K</kbd></div><div data-b="G"><b>守り</b><kbd>L</kbd></div><div data-b="S1"></div><div data-b="S2"></div>
+    <div data-b="U"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.2"/><circle class="v" cx="20" cy="20" r="18.2"/></svg><b>奥義</b><kbd>O</kbd></div><div data-b="O"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.2"/><circle class="v" cx="20" cy="20" r="18.2"/></svg><b>覚醒</b><kbd>P</kbd></div></div>
+</div>
+<div id="cutin"></div><div id="banner"></div><div id="tip"></div>
+<section id="title" class="scr"><div class="logo"><h1><span>NOVA</span><span>CLASH</span></h1><p>一撃で、流れを変えろ。</p></div><nav><button class="btn main" id="bArcade">勝ち抜き戦<small>5人を倒して星を取り戻す</small></button><button class="btn blue" id="bVersus">対戦<small>相手を選んで1試合</small></button><div class="row"><button class="btn sub" id="bTrain">練習</button><button class="btn sub" id="bOpt">設定</button><button class="btn sub" id="bSound">音の確認</button></div></nav></section>
+<section id="select" class="scr"><button class="back" id="bBack">戻る</button><h3 id="selhead"></h3><div id="selinfo"></div><div class="foot"><div id="sellist"></div><button class="btn main" id="bPick">決定</button></div></section>
+<section id="result" class="scr"></section>
+<section id="pause" class="scr"><div class="panel"><h2>一時停止</h2><div class="acts"><button class="btn main" id="bResume">続ける</button><button class="btn sub" id="bRestart">最初から</button><button class="btn sub" id="bQuit">タイトルへ</button></div><div id="pmoves" class="ml"></div></div></section>
+<section id="options" class="scr"><div class="panel"><h2>設定</h2><div id="qr"></div><div class="opts"><button data-opt="diff">強さ<b></b></button><button data-opt="sfx">効果音<b></b></button><button data-opt="music">音楽<b></b></button><button data-opt="voice">声<b></b></button><button data-opt="reduce">画面の揺れと光<b></b></button><button id="oTut">操作の練習からやり直す<b>開始</b></button><button id="oWatch">CPU同士の観戦<b>開始</b></button><button id="oPhone">スマホで遊ぶ<b>QRを表示</b></button></div><button class="btn main" id="oBack">完了</button><p class="cr">登場人物はすべて架空です。声は AivisSpeech の合成音声で、声の提供者本人とは関係ありません。</p></div></section>
+<div id="fade"></div><div id="load"><h1>NOVA CLASH</h1><div><i></i></div><span>読み込み中</span></div>
+<script src="game.js?v=4fe13ed"></script></body></html>
