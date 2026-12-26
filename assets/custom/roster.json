@@ -24,7 +24,7 @@
    "type": "power",
    "el": "fire",
    "color": "#4fae6c",
-   "weapon": null,
+   "weapon": "w1a2b130e9cc",
    "voiceKind": "robot",
    "voice": "f1a2b024fc56"
   }
@@ -69,6 +69,16 @@
    "glow": "#ff667d",
    "shine": true,
    "tip": 1.1
+  },
+  {
+   "id": "w1a2b130e9cc",
+   "name": "青龍偃月刀",
+   "kind": "greatsword",
+   "length": 2.2,
+   "color": "#0f5a38",
+   "glow": "#0fd98a",
+   "shine": true,
+   "tip": 1.467
   }
  ],
  "equip": {
