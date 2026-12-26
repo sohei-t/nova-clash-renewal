@@ -13,6 +13,20 @@
    "weapon": "w1a2acfe0545",
    "voiceKind": "robot",
    "voice": "f1a2ac0b362f"
+  },
+  {
+   "id": "f1a2b024fc56",
+   "name": "関羽-RX78型",
+   "en": "KANNU-RX78",
+   "title": "",
+   "intro": "",
+   "line": "",
+   "type": "power",
+   "el": "fire",
+   "color": "#4fae6c",
+   "weapon": null,
+   "voiceKind": "robot",
+   "voice": "f1a2b024fc56"
   }
  ],
  "weapons": [
