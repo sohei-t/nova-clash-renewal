@@ -1,20 +1,6 @@
 {
  "fighters": [
   {
-   "id": "f1a2ac0b362f",
-   "name": "シデン",
-   "en": "SHIDEN",
-   "title": "紫電の重機兵",
-   "intro": "重い装甲で受け止め、雷で押し切る。",
-   "line": "出力、全開！",
-   "type": "power",
-   "el": "volt",
-   "color": "#a98bff",
-   "weapon": "w1a2acfe0545",
-   "voiceKind": "robot",
-   "voice": "f1a2ac0b362f"
-  },
-  {
    "id": "f1a2b024fc56",
    "name": "関羽・零式",
    "en": "KANNU ZERO",
@@ -27,6 +13,20 @@
    "weapon": "w1a2b130e9cc",
    "voiceKind": "robot",
    "voice": "f1a2b024fc56"
+  },
+  {
+   "id": "f1a2ac0b362f",
+   "name": "シデン改",
+   "en": "SHIDEN KAI",
+   "title": "紫電の重機兵",
+   "intro": "重い装甲で受け止め、雷で押し切る。",
+   "line": "出力、全開！",
+   "type": "power",
+   "el": "volt",
+   "color": "#a98bff",
+   "weapon": "w1a2acfe0545",
+   "voiceKind": "robot",
+   "voice": "f1a2ac0b362f"
   }
  ],
  "weapons": [
