@@ -27,6 +27,20 @@
    "weapon": "w1a2acfe0545",
    "voiceKind": "robot",
    "voice": "f1a2ac0b362f"
+  },
+  {
+   "id": "f1a2b66118b5",
+   "name": "古代兵器-E",
+   "en": "",
+   "title": "古代兵器-E",
+   "intro": "",
+   "line": "全てを破壊せよ",
+   "type": "balance",
+   "el": "volt",
+   "color": "#7a5cff",
+   "weapon": null,
+   "voiceKind": null,
+   "voice": null
   }
  ],
  "weapons": [
