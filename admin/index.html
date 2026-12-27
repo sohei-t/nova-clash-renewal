@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ゲーム管理</title>
+<style>
+*{box-sizing:border-box;margin:0}:root{--ink:#161b2a;--sub:#5a6480;--go:#ff5a1c;--blue:#1a62ff;--ok:#0f8a4b}[hidden]{display:none!important}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef1f7;color:var(--ink);font-size:15px;line-height:1.6;padding-bottom:90px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;color:#fff;background:var(--blue);padding:10px 16px;min-height:46px;cursor:pointer}button:disabled{opacity:.5}button.go{background:var(--go);width:100%;font-size:17px}button.sub{background:#5a6480}
+header{background:#0d1222;color:#fff;padding:12px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header h1{font-size:18px;flex:1;white-space:nowrap}header button{min-height:40px;padding:6px 12px;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:12px;padding:20px;max-width:420px;margin:24px auto}h2{font-size:19px;margin-bottom:10px}.note{color:var(--sub);font-size:13px;margin:8px 0}
+#tabs{display:flex;gap:8px;margin-bottom:12px}#tabs button{flex:1;background:#d5dbe8;color:var(--ink)}#tabs button.on{background:var(--ink);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}.it{background:#fff;border-radius:12px;padding:10px;text-align:center;border:3px solid #8fd5ad}.it img{width:100%;height:140px;object-fit:cover;border-radius:8px;background:#1b2236}.it b{display:block;margin:6px 0 2px}.st{font-weight:700;font-size:13px;color:#0b6a39;margin-bottom:6px}.it button{width:100%;background:#5a6480}.it.away{border-color:#cfd5e2;background:#f3f4f8}.it.away img{filter:grayscale(1);opacity:.45}.it.away .st{color:var(--sub)}.it.away button{background:var(--ok)}
+#msg{position:fixed;left:0;right:0;bottom:0;padding:14px 18px;color:#fff;font-weight:700;background:#0b6a39}#msg.err{background:#a32020}
+</style></head><body>
+<header><h1>ゲーム管理</h1><button id="bOut" class="sub" hidden>ログアウト</button></header>
+<main>
+<div id="login" class="card" hidden><h2>ログイン</h2><p class="note">登録されたGoogleアカウントだけが使えます。</p><button class="go" id="bIn">Googleでログインする</button></div>
+<section id="list" hidden><div id="tabs"></div><p class="note">「引っ込める」を押すと、ゲームに出なくなります。データは消えず、いつでも戻せます。次にゲームを開いた人から反映されます。</p><div id="grid"></div></section>
+</main><div id="msg" role="status" hidden></div>
+<script src="config.js"></script><script type="module">
+import {watch,login,logout,token} from './auth.js';
+const C=window.GA,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let game=Object.keys(C.games)[0],chars=[],hidden={},busy=false,mt=0;
+class Say extends Error{}
+function msg(t,err){clearTimeout(mt);const m=$('#msg');m.hidden=!t;m.textContent=t||'';m.className=err?'err':'';if(t&&!err)mt=setTimeout(()=>m.hidden=true,3500)}
+const bad=e=>{console.warn(e);msg(e instanceof Say?e.message:'つながりませんでした。通信を確かめて、もう一度押してください',1)};
+function view(n){for(const k of['login','list'])$('#'+k).hidden=k!==n;$('#bOut').hidden=n==='login'}
+const NO='このGoogleアカウントでは使えません。登録したアカウントでログインしてください';
+async function allowed(){const t=await token(),r=await fetch(`${C.db}/me.json?auth=${encodeURIComponent(t)}`,{cache:'no-store'});if(r.status===401||r.status===403)return false;if(!r.ok)throw Error(r.status);return true}
+async function load(){const g=game,[a,b]=await Promise.all([fetch(C.games[g].url+'characters.json',{cache:'no-cache'}),fetch(`${C.db}/games/${g}/hidden.json`,{cache:'no-store'})]);if(!a.ok||!b.ok)throw Error('load');const x=await a.json(),h=await b.json();if(g!==game)return;chars=x;hidden=h||{};draw()}
+const off=c=>!c.fixed&&!!hidden[c.id];
+function draw(){$('#tabs').innerHTML=Object.entries(C.games).map(([k,g])=>`<button data-g="${k}" class="${k===game?'on':''}">${esc(g.name)}</button>`).join('');$('#grid').innerHTML=chars.map(c=>`<div class="it${off(c)?' away':''}"><img src="${esc(C.games[game].url+c.img)}" alt="" loading="lazy"><b>${esc(c.name)}</b><div class="st">${off(c)?'お休み中':'登場中'}</div>${c.fixed?'<span class="note">ボスは引っ込められません</span>':`<button data-c="${esc(c.id)}">${off(c)?'登場させる':'引っ込める'}</button>`}</div>`).join('')}
+async function open(){view('list');chars=[];draw();try{await load()}catch(e){bad(e)}}
+$('#tabs').onclick=e=>{const g=e.target.dataset.g;if(g&&g!==game){game=g;open()}};
+$('#grid').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b||busy)return;busy=true;b.disabled=true;const g=game;try{await load();const c=chars.find(x=>x.id===b.dataset.c),show=off(c);if(!show&&chars.filter(x=>!x.fixed&&!off(x)).length<=2)throw new Say('最低2人は登場させてください');const t=await token(),r=await fetch(`${C.db}/games/${g}.json?auth=${encodeURIComponent(t)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({['hidden/'+c.id]:show?null:true,at:{'.sv':'timestamp'}})});if(r.status===401||r.status===403)throw new Say('変えられませんでした。一度ログアウトして、もう一度ログインしてください');if(!r.ok)throw Error(r.status);if(show)delete hidden[c.id];else hidden[c.id]=true;draw();msg(`「${c.name}」を${show?'登場させました':'引っ込めました'}`)}catch(x){draw();bad(x)}finally{busy=false}};
+$('#bIn').onclick=async()=>{msg('');try{await login()}catch(e){const k=e.code||'';if(/popup-closed|cancelled-popup/.test(k))return;bad(/popup-blocked/.test(k)?new Say('ログイン画面が開けませんでした。ポップアップを許可して、もう一度押してください'):/operation-not-allowed|configuration-not-found/.test(k)?new Say('Googleログインがまだ有効になっていません'):/admin-restricted|user-disabled/.test(k)?new Say(NO):e)}};
+$('#bOut').onclick=async()=>{await logout();msg('ログアウトしました')};
+watch(async u=>{if(!u)return view('login');try{if(await allowed())return open();await logout();msg(NO,1)}catch(e){view('login');bad(e)}});
+</script></body></html>
