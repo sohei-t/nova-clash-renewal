@@ -41,6 +41,20 @@
    "weapon": null,
    "voiceKind": null,
    "voice": null
+  },
+  {
+   "id": "f1a2bc557b28",
+   "name": "キャリアウーマン",
+   "en": "",
+   "title": "凄腕の女の子",
+   "intro": "",
+   "line": "今日の業務は終了よ！",
+   "type": "tech",
+   "el": "wind",
+   "color": "#7a8cff",
+   "weapon": "w1a2ac0b3014",
+   "voiceKind": "female",
+   "voice": "f1a2bc557b28"
   }
  ],
  "weapons": [
