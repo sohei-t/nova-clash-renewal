@@ -12,7 +12,8 @@
    "color": "#4fae6c",
    "weapon": "w1a2b130e9cc",
    "voiceKind": "robot",
-   "voice": "f1a2b024fc56"
+   "voice": "f1a2b024fc56",
+   "dance": "taito"
   },
   {
    "id": "f1a2ac0b362f",
@@ -26,7 +27,8 @@
    "color": "#a98bff",
    "weapon": "w1a2acfe0545",
    "voiceKind": "robot",
-   "voice": "f1a2ac0b362f"
+   "voice": "f1a2ac0b362f",
+   "dance": "hiphop"
   },
   {
    "id": "f1a2b66118b5",
@@ -40,7 +42,8 @@
    "color": "#7a5cff",
    "weapon": null,
    "voiceKind": null,
-   "voice": null
+   "voice": null,
+   "dance": "genki"
   },
   {
    "id": "f1a2bc557b28",
@@ -49,12 +52,14 @@
    "title": "凄腕の女の子",
    "intro": "",
    "line": "今日の業務は終了よ！",
+   "manner": "lady",
    "type": "tech",
    "el": "wind",
    "color": "#7a8cff",
    "weapon": "w1a2ac0b3014",
    "voiceKind": "female",
-   "voice": "f1a2bc557b28"
+   "voice": "f1a2bc557b28",
+   "dance": "sexy"
   }
  ],
  "weapons": [
@@ -118,5 +123,11 @@
  },
  "hidden": [
   "f1a2b66118b5"
- ]
+ ],
+ "dances": {
+  "yoshi": "kenbu",
+  "ai": "samba",
+  "yama": "capoeira",
+  "bozu": "karate"
+ }
 }

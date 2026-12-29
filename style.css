@@ -85,3 +85,4 @@ body[data-scr=gallery] #tip{top:auto;bottom:calc(112px + var(--sb));font-size:14
 @media (orientation:portrait){#ginfo{width:auto;max-width:62vw}#gopts{left:14px;right:14px;top:auto;bottom:calc(168px + var(--sb))}.grow{justify-content:flex-start}.grow span{width:42px;flex:none}.grow button{flex:1;padding:0 4px}.gfoot{flex-direction:column;align-items:stretch;gap:8px}#gFight{text-align:center}body[data-scr=gallery] #tip{bottom:auto;top:calc(128px + var(--st))}#victor{bottom:calc(70px + var(--sb))}#victor b{white-space:normal}}
 .back{z-index:3}
 @media (orientation:portrait){#ginfo .nm small{display:block;margin:0}#bLook{right:calc(104px + var(--sr));padding:9px 13px;font-size:13px}}
+@media (orientation:landscape) and (max-height:430px){#gopts{top:58px!important;gap:3px!important}#gopts .grow button{height:34px!important;min-height:0!important}}
